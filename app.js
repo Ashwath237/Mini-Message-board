@@ -30,9 +30,10 @@ app.get("/", (req, res) => {
 
 app.get("/messages/:id", (req, res) => {
     const id = Number(req.params.id);
-    const message = getMessages().find(m => m.id === id);
-    res.render("messageDetails", {title:"IDs", message: message });
-    
+    getMessages((err, messages) => {
+        const message = messages.find(m => m.id === id);
+        res.render("messageDetails", {title:"IDs", message: message });
+    });
 });
 
 app.listen(3000, ()=>console.log("Server running on port 3000"))
